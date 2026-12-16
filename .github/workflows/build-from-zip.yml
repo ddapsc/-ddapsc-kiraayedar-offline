@@ -1,4 +1,4 @@
-name: Build Kiraayedar Pro v5 APK
+name: Build Kiraayedar Pro v9 APK
 
 on:
   push:
@@ -12,9 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract v5 ZIP Project
+      - name: Extract v9 ZIP Project
         run: |
-          unzip -o KiraayedarOffline_v5_Fixed_GitHub_Ready.zip
+          rm -rf KiraayedarOffline app build.gradle.kts settings.gradle.kts gradle.properties
+          unzip -o KiraayedarOffline_v9_CycleAlarm_Pro_GitHub_Ready.zip
           cp -r KiraayedarOffline/* .
 
       - name: Set up JDK 17
@@ -34,5 +35,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Kiraayedar-Pro-v5-APK
+          name: Kiraayedar-Pro-v9-CycleAlarm-APK
           path: app/build/outputs/apk/debug/app-debug.apk
